@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أداة معاينة ومحاكاة للمدرب — نسخة الذكاء الاصطناعي الخارجي (v1.3.36) - المعهد الافتراضي للتدريب</title>
+    <title>أداة معاينة ومحاكاة للمدرب — نسخة الذكاء الاصطناعي الخارجي (v1.3.37) - المعهد الافتراضي للتدريب</title>
     <script src="vendor/mermaid.min.js" onerror="window.__mermaidLoadFailed=true"></script>
     <style>
         :root {
@@ -19,6 +19,7 @@
             --danger: #ef4444;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        html, body { max-width: 100%; overflow-x: hidden; }
         body { margin: 0; background: var(--bg); color: var(--text-main); line-height: 1.75; display: flex; flex-direction: column; min-height: 100vh; }
 
         .simulator-ribbon {
@@ -509,15 +510,24 @@
         }
         @media (max-width: 900px) {
             .simulator-ribbon {
-                padding: 8px 12px;
-                font-size: 11.5px;
-                gap: 8px;
+                padding: 7px 10px;
+                font-size: 11px;
+                gap: 6px;
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
             }
             .portal-header {
                 padding: 7px 12px 8px 12px;
                 flex-direction: column;
                 align-items: stretch;
                 gap: 6px;
+                max-width: 100vw;
+                overflow: hidden;
+            }
+            .brand-box, .brand-title-row {
+                max-width: 100%;
+                overflow: hidden;
             }
             .brand-meta-badges {
                 display: none !important;
@@ -554,10 +564,24 @@
             }
             .lms-layout {
                 grid-template-columns: 1fr !important;
-                padding: 12px 10px;
-                gap: 14px;
+                padding: 10px 8px;
+                gap: 12px;
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+            .lms-content {
+                padding: 14px 12px !important;
+                border-radius: 14px;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            .cards-grid-trainee {
+                grid-template-columns: 1fr !important;
             }
             .lms-sidebar {
+                display: none !important;
+            }
+            .lms-sidebar.mobile-open {
                 display: block !important;
                 position: fixed;
                 top: 0;
@@ -566,17 +590,12 @@
                 width: min(86vw, 340px);
                 max-width: 340px;
                 height: 100vh;
+                height: 100dvh;
                 overflow-y: auto;
                 z-index: 1200;
                 border-radius: 0;
                 border: none;
                 border-left: 2px solid #cbd5e1;
-                transform: translateX(100%);
-                transition: transform 0.25s ease;
-                box-shadow: none;
-            }
-            .lms-sidebar.mobile-open {
-                transform: translateX(0);
                 box-shadow: -8px 0 32px rgba(15, 23, 42, 0.38);
             }
             .sidebar-close-btn {
@@ -830,7 +849,7 @@
 <body class="offline-package-mode">
 
 <div class="simulator-ribbon">
-    <span>🔍 أداة معاينة ومحاكاة للمدرب — 🤝 نسخة الذكاء الاصطناعي الخارجي (الإصدار v1.3.36) — مخصصة لاختبار تجربة المتدرب على جهاز إدارة المعهد</span>
+    <span>🔍 أداة معاينة ومحاكاة للمدرب — 🤝 نسخة الذكاء الاصطناعي الخارجي (الإصدار v1.3.37) — مخصصة لاختبار تجربة المتدرب على جهاز إدارة المعهد</span>
     <div style="display:flex; align-items:center; gap:14px;">
         <span id="sim_ai_status_pill" style="background:rgba(15,23,42,0.75); color:#cbd5e1; padding:3px 10px; border-radius:999px; border:1px solid #475569; font-size:12px;">🔌 حالة المنصة: وضع المعاينة</span>
         <span>لا تُحفظ حالة الجلسة في المتصفح (Zero LocalStorage)</span>
@@ -845,7 +864,7 @@
         </div>
         <div class="brand-meta-badges">
             <span class="brand-badge" style="background:#0f172a; color:#fbbf24; border:1px solid #fbbf24;">إيكونو ارتقاء | EconoErtiqa</span>
-            <span class="brand-badge" style="background:#059669;">الإصدار v1.3.36</span>
+            <span class="brand-badge" style="background:#059669;">الإصدار v1.3.37</span>
             <span class="brand-badge" style="background:#0891b2; border:1px solid #22d3ee;">🤝 نسخة الذكاء الاصطناعي الخارجي</span>
             <span class="simulator-tag">🔍 هندسة الكفاءة الاقتصادية بالذكاء الاصطناعي</span>
         </div>
@@ -1453,7 +1472,7 @@
             if (rib) {
                 rib.style.background = "linear-gradient(90deg, #065f46 0%, #0f172a 100%)";
                 rib.style.color = "#d1fae5";
-                rib.innerHTML = '<span>📦 نسخة المتدرب أوفلاين (Offline Course Package) — إيكونو ارتقاء | EconoErtiqa (v1.3.36)</span>' +
+                rib.innerHTML = '<span>📦 نسخة المتدرب أوفلاين (Offline Course Package) — إيكونو ارتقاء | EconoErtiqa (v1.3.37)</span>' +
                     '<span style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
                     '<span style="background:rgba(16,185,129,0.2); border:1px solid #34d399; padding:2px 10px; border-radius:999px; font-size:12px;">💾 يتم حفظ تقدمك محلياً تلقائياً</span>' +
                     '<button type="button" onclick="resetOfflineProgress()" style="background:#dc2626; color:#fff; border:none; padding:4px 12px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🔄 تصفير تقدمي</button>' +
